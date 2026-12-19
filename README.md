@@ -1,4 +1,5 @@
 # LearnHub — (MERN Stack Final Project)
+https://learn-hub-one-omega.vercel.app
 
 A MERN Learning Management System for browsing, viewing, and managing courses.
 This package implements **Question 1 only**. Question 2 (JWT, role-based dashboards,
