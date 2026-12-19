@@ -1,0 +1,260 @@
+
+.learnhub-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e8edf5;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  backdrop-filter: blur(14px);
+}
+
+.navbar-container {
+  width: min(1200px, calc(100% - 40px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #172554;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 13px;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+}
+
+.navbar-brand strong {
+  display: block;
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.navbar-brand small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+
+.navbar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 25px;
+}
+
+.navbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.navbar-link:hover,
+.navbar-link.active {
+  color: #2563eb;
+}
+
+.navbar-link.active {
+  position: relative;
+}
+
+.navbar-link.active::after {
+  position: absolute;
+  content: '';
+  height: 2px;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  border-radius: 5px;
+  background: #2563eb;
+}
+
+.navbar-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-login,
+.navbar-register,
+.navbar-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 41px;
+  padding: 0 17px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.navbar-login {
+  color: #334155;
+  border: 1px solid #dbe3ef;
+  background: #fff;
+}
+
+.navbar-login:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.navbar-register {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.16);
+}
+
+.navbar-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.navbar-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 155px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.navbar-user span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-logout {
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  background: #fff;
+}
+
+.navbar-logout:hover {
+  color: #fff;
+  border-color: #dc2626;
+  background: #dc2626;
+}
+
+.navbar-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .navbar-container {
+    min-height: 68px;
+  }
+
+  .navbar-menu-toggle {
+    display: grid;
+  }
+
+  .navbar-navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 22px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf5;
+    box-shadow: 0 12px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  .navbar-navigation.open {
+    display: flex;
+    animation: navbarDrop 0.22s ease both;
+  }
+
+  .navbar-link {
+    min-height: 45px;
+    padding: 8px 5px;
+  }
+
+  .navbar-link.active::after {
+    display: none;
+  }
+
+  .navbar-auth-actions {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  .navbar-user {
+    min-height: 42px;
+    max-width: none;
+  }
+
+  .navbar-logout {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+}
+
+@keyframes navbarDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-navigation.open {
+    animation: none;
+  }
+
+  .navbar-link,
+  .navbar-login,
+  .navbar-register,
+  .navbar-logout {
+    transition: none;
+  }
+}
